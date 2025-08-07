@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUNDA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <img src="public/logo.png" alt="Retro Logo" class="logo">
+        <nav>
+            <ul>
+                <li><a href="#rolunk" onclick="showPage('rolunk'); return false;">ABOUT</a></li>
+                <li><a href="#mygames" onclick="showPage('mygames'); return false;">OUR GAMES</a></li>
+                <li><a href="#ourteam" onclick="showPage('ourteam'); return false;">OUR TEAM</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="rolunk" style="display:block;">
+            <h1>ABOUT</h1>
+            <p><b>LUNDA Interactive.</b></p>
+            <p>
+                Egy maroknyi fejlesztő, néhány régi számítógép, és egyetlen cél: olyan játékokat készítünk, amilyeneket még senki sem látott. Garázsokban, pincékben dolgozunk, ahol a neonfények és a floppy lemezek zaja tölti be az éjszakát.
+            </p>
+            <p>
+                A LUNDA Interactive csapata nap mint nap új világokat teremt.
+            </p>
+            <p>
+                A LUNDA-játékok nem csak szórakoztatnak, hanem nyomot is hagynak. Ha elég bátor vagy, csatlakozz hozzánk.
+            </p>
+        </section>
+        <section id="mygames" style="display:none;">
+            <h1>MY GAMES</h1>
+            <div class="games-list">
+                <div class="game available" onclick="showGameModal()">
+                    <img src="public/game1.png" alt="Game 1" class="game-thumb">
+                    <div class="game-title">REDEMPTIO</div>
+                </div>
+                <div class="game unavailable">
+                    <div class="game-thumb unavailable-thumb"></div>
+                    <div class="game-title">PROJECT: ECHO</div>
+                    <div class="game-status">UNAVAILABLE</div>
+                </div>
+                <div class="game unavailable">
+                    <div class="game-thumb unavailable-thumb"></div>
+                    <div class="game-title">SHADOWS OF 3AM</div>
+                    <div class="game-status">UNAVAILABLE</div>
+                </div>
+                <div class="game unavailable">
+                    <div class="game-thumb unavailable-thumb"></div>
+                    <div class="game-title">LOST SIGNAL</div>
+                    <div class="game-status">UNAVAILABLE</div>
+                </div>
+            </div>
+            <!-- Modal a játék leírásához -->
+            <div id="game-modal" class="game-modal" style="display:none;">
+                <div class="modal-content">
+                    <span class="close-modal" onclick="closeGameModal()">&times;</span>
+                    <h2>REDEMPTIO</h2>
+                    <p>A Redemptio egy kalandjáték amely egy varázslatos helyre vezeti a játékost. Tele sok-sok izgalmas kalanddal és <a href="https://synchron.onrender.com" style="color:inherit;text-decoration:none;" tabindex="-1">rejtéllyel</a>. A játék várható megjelenése: -----</p>
+                </div>
+            </div>
+        </section>
+        <section id="ourteam" style="display:none;">
+            <h1>OUR TEAM</h1>
+            <div class="team-portraits">
+                <div class="team-member">
+                    <div class="team-name">Barry Keith Douglas</div>
+                    <div class="team-quote">“I like systems that look like chaos until you touch them.”</div>
+                </div>
+                <div class="team-member">
+                    <div class="team-name">Bob Perry Austin Jr.</div>
+                    <div class="team-quote">“The less you see, the more you feel.”</div>
+                </div>
+                <div class="team-member">
+                    <div class="team-name">Pamela Lynne Neal</div>
+                    <div class="team-quote">“I don’t believe in accidents — only unfinished plans.”</div>
+                </div>
+                <div class="team-member">
+                    <div class="team-name">Dong Chull Jung</div>
+                    <div class="team-quote">“I write lore I hope no one ever finds.”</div>
+                </div>
+                <div class="team-member">
+                    <div class="team-name">Pamela Sue Dalton</div>
+                    <div class="team-quote">“I prefer silence to good feedback.”</div>
+                </div>
+                <div class="team-member">
+                    <div class="team-name">Sue Ellen Walker</div>
+                    <div class="team-quote">“I design for the people who play at 3AM.”</div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="retro-footer">
+        <p>&#9729; 199X - VHS Interactive - "Insert Coin to Continue" &#9729;</p>
+    </footer>
+<script>
+function showPage(page) {
+    const sections = ['rolunk', 'mygames', 'ourteam'];
+    sections.forEach(function(id) {
+        document.getElementById(id).style.display = (id === page) ? 'block' : 'none';
+    });
+    // Modal bezárása lapozáskor
+    if (page !== 'mygames') closeGameModal();
+}
+
+function showGameModal() {
+    document.getElementById('game-modal').style.display = 'block';
+}
+function closeGameModal() {
+    document.getElementById('game-modal').style.display = 'none';
+}
+</script>
+</body>
+<script>
+function showPage(page) {
+    const sections = ['rolunk', 'mygames', 'ourteam'];
+    sections.forEach(function(id) {
+        document.getElementById(id).style.display = (id === page) ? 'block' : 'none';
+    });
+}
+</script>
+</html>
